@@ -74,6 +74,7 @@ int main() {
     return 0;
 }
 ```
+![2](https://github.com/Zhestianka/2261_GerasimchukAnton/blob/main/lab12/Unknown2.png)
 
 ### Задание 3 **(2)**
 
