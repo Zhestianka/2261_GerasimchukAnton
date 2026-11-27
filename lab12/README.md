@@ -31,7 +31,7 @@ int main()
 }
 ```
 
-![]()
+![1](https://github.com/Zhestianka/2261_GerasimchukAnton/blob/main/lab12/01/Unknown.png)
 
 ### Задание 2 **(2)**
 
