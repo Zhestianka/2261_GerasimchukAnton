@@ -9,6 +9,30 @@
 конструктор. Найдите размер одного объекта этого класса с
 использованием* **sizeof**.
 
+## Ответ 
+
+```
+#include <iostream>
+class box {
+private:
+    double length;
+    double width;
+    double height;
+public:
+    box(double _length, double _width, double _height) :
+        length(_length), width(_width), height(_height) {
+    }
+};
+
+int main()
+{
+    box a(10, 6, 3);
+    std::cout << sizeof(a) << std::endl;
+}
+```
+
+![]()
+
 ### Задание 2 **(2)**
 
 *Добавьте в класс методы для вычисления объема коробки и
