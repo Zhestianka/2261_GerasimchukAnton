@@ -18,6 +18,66 @@
 
 ## Ответ 
 
+```
+#pragma once
+
+#include <iostream>
+
+class box {
+private:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double _length, double _width, double _height) :
+        length(_length), width(_width), height(_height) {}
+
+    double volume() const {
+        return length * width * height;
+    }
+
+    double surface() const {
+        return 2 * (length * width + length * height + width * height);
+    }
+
+    void addr() const {
+        std::cout << "Address of object: " << this << std::endl;
+        std::cout << "Address of length: " << &length << std::endl;
+        std::cout << "Address of width:  " << &width << std::endl;
+        std::cout << "Address of height: " << &height << std::endl;
+    }
+
+    void print() const {
+        std::cout << "Length = " << length << std::endl;
+        std::cout << "Width = " << width << std::endl;
+        std::cout << "Height = " << height << std::endl;
+    }
+};
+```
+
+```
+#include <iostream>
+#include "box.hpp"
+
+int main() {
+    box b(10, 6, 3);
+
+    std::cout << "Object size = " << sizeof(b) << " bytes" << std::endl;
+
+    std::cout << "\nBox dimensions:" << std::endl;
+    b.print();
+
+    std::cout << "\nVolume = " << b.volume() << std::endl;
+    std::cout << "Surface area = " << b.surface() << std::endl;
+
+    std::cout << "\nAddresses:" << std::endl;
+    b.addr();
+
+    return 0;
+}
+```
+
 
 
 ---
