@@ -92,7 +92,7 @@ void extbox::print() {
 }
 ```
 
-main.cpp
+main2.cpp
 
 ```
 #include <iostream>
