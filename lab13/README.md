@@ -18,43 +18,96 @@
 
 ## Ответ 
 
-```
-#pragma once
+box.hpp
 
+```
 #include <iostream>
 
 class box {
-private:
+protected:
     double length;
     double width;
     double height;
 
 public:
     box(double _length, double _width, double _height) :
-        length(_length), width(_width), height(_height) {}
-
-    double volume() const {
-        return length * width * height;
+        length(_length), width(_width), height(_height) {
     }
 
-    double surface() const {
-        return 2 * (length * width + length * height + width * height);
-    }
-
-    void addr() const {
-        std::cout << "Address of object: " << this << std::endl;
-        std::cout << "Address of length: " << &length << std::endl;
-        std::cout << "Address of width:  " << &width << std::endl;
-        std::cout << "Address of height: " << &height << std::endl;
-    }
-
-    void print() const {
-        std::cout << "Length = " << length << std::endl;
-        std::cout << "Width = " << width << std::endl;
-        std::cout << "Height = " << height << std::endl;
-    }
+    double volume();
+    double surface();
+    void addr();
+    void print();
 };
+
+double box::volume() {
+    return length * width * height;
+}
+
+double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+void box::addr() {
+    std::cout << "object " << this << " width " << &width << " length " << &length << " height " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "width " << width << " length " << length << " height " << height << std::endl;
+}
 ```
+
+extbox.hpp
+
+```
+#include "box.hpp"
+#include <iostream>
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double _length, double _width, double _height, double _thickness) :
+        box(_length, _width, _height), thickness(_thickness) {}
+
+    double volume();
+    double surface();
+    void addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (width - 2 * thickness) * (height - 2 * thickness) * (length - 2 * thickness);
+}
+
+void extbox::addr() {
+    box::addr();
+    std::cout << "thickness " << &thickness << std::endl;
+}
+
+void extbox::print() {
+    box::print();
+    std::cout << "thickness " << thickness << std::endl;
+}
+```
+
+main.cpp
+
+```
+#include <iostream>
+#include "extbox.hpp"
+
+int main() {
+    extbox a(10, 8, 5, 1);
+    a.addr();
+    a.print();
+    std::cout << "volume = " << a.volume() << std::endl;
+    return 0;
+}
+```
+
+main.cpp
 
 ```
 #include <iostream>
@@ -62,22 +115,13 @@ public:
 
 int main() {
     box b(10, 6, 3);
-
-    std::cout << "Object size = " << sizeof(b) << " bytes" << std::endl;
-
-    std::cout << "\nBox dimensions:" << std::endl;
-    b.print();
-
-    std::cout << "\nVolume = " << b.volume() << std::endl;
-    std::cout << "Surface area = " << b.surface() << std::endl;
-
-    std::cout << "\nAddresses:" << std::endl;
+    std::cout << sizeof(b) << std::endl;
     b.addr();
-
+    b.print();
+    
     return 0;
 }
 ```
-
 
 
 ---
